@@ -208,6 +208,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 .gira-v{justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:200px 200px 18px 18px;overflow:hidden;box-shadow:0 34px 70px -30px rgba(0,0,0,.7)}
 .gira-v video{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:860px){.gira{padding:60px 0 68px}.gira-g{grid-template-columns:1fr;gap:40px}.gira-t{text-align:left}.gira .btn{width:100%;justify-content:center;box-sizing:border-box}.gira-v{width:min(100%,320px)}}
+.gira-v{position:relative}
+.gira-son{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:11px 18px 11px 14px;border:0;border-radius:999px;background:rgba(35,27,54,.78);color:#fff;font-family:'Josefin Sans',sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
+.gira-son svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.gira-son .ic-w{display:none}.gira-son.on .ic-w{display:inline}.gira-son.on .ic-x{display:none}
+.gira-son:hover{background:rgba(35,27,54,.92)}
 </style>
 </head>
 <body>
@@ -238,7 +243,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <p class="gira-p2">¿Tenés un lugar o producís eventos? Escribinos y armamos la fecha.</p>
       <a class="btn pri" href="https://wa.me/5491155730260?text=Hola%20Marilen%2C%20quiero%20consultar%20por%20una%20fecha%20de%20la%20Gira%20Costa%20Atl%C3%A1ntica%202027%20de%20Hern%C3%A1n%20On%C3%ADrico" target="_blank" rel="noopener">Quiero una fecha</a>
     </div>
-    <div class="gira-v"><video src="img/gira_web.mp4" poster="img/gira_web.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hernán Onírico tocando junto al río"></video></div>
+    <div class="gira-v"><video id="giraVid" src="img/gira_web.mp4?v=2" poster="img/gira_web.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hernán Onírico tocando junto al río"></video><button type="button" class="gira-son" id="giraSon" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-on" d="M4 9h4l5-4v14l-5-4H4z"/><path class="ic-x" d="M16 9l5 6M21 9l-5 6"/><path class="ic-w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Activar sonido</span></button></div>
   </div>
 </section>
 
@@ -422,5 +427,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>
 <script src="https://semillaredes.com/assets/idioma.js" defer></script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
+<script>(function(){var v=document.getElementById('giraVid'),b=document.getElementById('giraSon');if(!v||!b)return;var t=b.querySelector('span');
+b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.play().catch(function(){})}b.classList.toggle('on',on);t.textContent=on?'Silenciar':'Activar sonido';b.setAttribute('aria-label',t.textContent)});})();</script>
 </body>
 </html>
